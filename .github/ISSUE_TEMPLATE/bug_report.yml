@@ -1,0 +1,48 @@
+name: Bug 报告
+description: 运行时出错、脚本不工作或结果不符合预期
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **请先打码 Cookie、学号、密码、姓名、分享码等敏感信息再贴日志！**
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 问题描述
+      description: 发生了什么？期望是什么？
+      placeholder: 运行 scripts/boost_v3.py 时……
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 运行命令 ...
+        2. 看到报错 ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 报错日志 / 截图
+      render: shell
+    validations:
+      required: false
+  - type: input
+    id: env
+    attributes:
+      label: 运行环境
+      placeholder: macOS 26 / Python 3.12 / Node 22 / Edge …
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 确认项
+      options:
+        - label: 已搜索过现有 Issue，没有重复
+          required: true
+        - label: 日志与截图已去除个人敏感信息
+          required: true

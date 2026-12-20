@@ -1,0 +1,2 @@
+# Python 3.9+ standard library only.
+# Node.js 18+ is used for dashboard and browser login scripts.

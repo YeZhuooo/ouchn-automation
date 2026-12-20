@@ -1,0 +1,11 @@
+{
+  "name": "ouchn-progress-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "author": "野猪",
+  "type": "module",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs"
+  }
+}

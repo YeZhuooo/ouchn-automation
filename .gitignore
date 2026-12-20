@@ -1,0 +1,17 @@
+# secrets / runtime credentials
+cookie*.txt
+*.cookie
+.env
+config.env
+
+# runtime data / outputs
+data-*.json
+reports/*.pdf
+reports/*.html
+*.log
+__pycache__/
+*.pyc
+node_modules/
+
+# os
+.DS_Store

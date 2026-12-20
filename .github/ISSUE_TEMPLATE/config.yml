@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 平台接口与规则笔记
+    url: https://github.com/YeZhuooo/ouchn-automation/blob/main/docs/PLATFORM_NOTES.md
+    about: 接口行为、限流规则与无法通过接口完成的任务说明
+  - name: 安全漏洞（私密报告）
+    url: https://github.com/YeZhuooo/ouchn-automation/security/advisories/new
+    about: 发现会泄露凭证或影响使用安全的问题时请私密报告，不要公开提 Issue
