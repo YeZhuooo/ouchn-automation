@@ -4,6 +4,7 @@
 
 **国家开放大学学习网（lms.ouchn.cn）学习任务自动化工具集 —— 学习活动 / 视频完成、考试作答辅助、双账号实时进度看板**
 
+[![CI](https://github.com/YeZhuooo/ouchn-automation/actions/workflows/ci.yml/badge.svg)](https://github.com/YeZhuooo/ouchn-automation/actions/workflows/ci.yml)
 [![License](https://img.shields.io/github/license/YeZhuooo/ouchn-automation)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)](#-环境要求)
 [![Node.js](https://img.shields.io/badge/Node.js-18%2B-339933?logo=node&logoColor=white)](#-环境要求)
@@ -28,7 +29,7 @@
 | 对比项 | 常见刷课脚本 | 大模型自动答题脚本 | 本项目 |
 | --- | --- | --- | --- |
 | 学习活动 / 页面 / 视频 | ✅ | ✅ | ✅ |
-| 视频覆盖度补到 100% | ⚠️ 多数只到 80% 通过线 | ⚠️ 视实现而定 | ✅ `topup_videos.py` / `fix_video_coverage.py` |
+| 视频覆盖度补到 100% | ⚠️ 多数只到 80% 通过线 | ⚠️ 视实现而定 | ✅ 支持，补到 100% |
 | 考试冲到满分 100 分 | ❌ 不支持考试 | ⚠️ 靠模型猜，不能保证满分 | ✅ **所有科目、全部客观题卷做到 100 分** |
 | 是否需要 AI API Key | ❌ | ✅ 需自备（付费） | ❌ 不需要，纯利用平台判分反馈 |
 | 运行方式 | 浏览器油猴脚本（模拟 DOM 点击） | 浏览器油猴脚本 | 命令行脚本，直接调 HTTP API，可无浏览器运行 |
@@ -43,7 +44,7 @@
 - **固定卷反推 + 多选枚举**：从历史提交和逐次判分里反推答案、排除错误选项；多选按组合枚举，`all_correct` 没有部分分也能拿满。
 - **随机卷题库学习**：按题目 ID 累积正确答案，多轮抽题覆盖整个题库。
 - **填空题候选词迭代**：逐空尝试候选词，答对保留、答错换下一个。
-- **硬骨头单独收尾**：次数将尽、题型特殊或多次未满分的卷有专门的收尾脚本（`finish_exam.py` / `submit_plan.py`）兜底，做不了的不空转，原因写清楚。
+- **硬骨头单独收尾**：次数将尽、题型特殊或多次未满分的卷有专门的收尾脚本兜底，做不了的不空转，原因写清楚。
 - **零依赖**：Python 只用标准库、Node 只用内置模块，不需要装任何第三方包。
 - **平台限制透明**：口语形考（需 FiF APP 真人录音）、教师人工评分题、不记分自测等做不了的会写明原因，见 [平台笔记](docs/PLATFORM_NOTES.md)。
 
@@ -86,7 +87,7 @@
 │   ├── index.html            # 双账号左右分栏页面
 │   └── package.json
 ├── docs/PLATFORM_NOTES.md    # 平台接口与规则实测笔记
-├── .github/                  # Issue 表单与 PR 模板
+├── .github/                  # Issue 表单、PR 模板、CI 语法检查
 ├── config.example.env        # 环境变量示例
 ├── CHANGELOG.md              # 更新日志
 ├── CONTRIBUTING.md           # 贡献指南

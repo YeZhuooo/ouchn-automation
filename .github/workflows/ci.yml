@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    name: 语法检查
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Python 语法检查
+        run: python3 -m py_compile scripts/*.py
+      - name: Node 语法检查
+        run: |
+          for f in scripts/*.mjs dashboard/*.mjs; do
+            node --check "$f"
+          done
